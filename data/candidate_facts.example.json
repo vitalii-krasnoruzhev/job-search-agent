@@ -1,0 +1,11 @@
+{
+  "german": "C1",
+  "english": "B2",
+  "years": 1,
+  "degree": true,
+  "driver_license": null,
+  "night_shifts": null,
+  "travel": null,
+  "max_years": 4,
+  "tolerated_german_gap": 0
+}

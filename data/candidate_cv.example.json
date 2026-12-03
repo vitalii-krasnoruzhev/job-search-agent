@@ -1,0 +1,119 @@
+{
+ "person": {
+  "name": "Max Mustermann",
+  "street": "Musterstrasse 1",
+  "city": "00000 Musterstadt",
+  "phone": "+49 000 0000000",
+  "email": "max.mustermann@example.com",
+  "github": "https://github.com/example"
+ },
+ "facts": [
+  {
+   "id": "admin",
+   "de": "Zwei Jahre Systemadministrator in einem Betrieb: Störungen an Arbeitsplatzrechnern, Servern und Netzwerk behoben, Anwender unterstützt.",
+   "en": "Two years as system administrator: solved problems with workstations, servers and network, supported users.",
+   "anchor": "systemadministrator|betrieb\\b|system administrator",
+   "not_with": "ticket\\w*"
+  },
+  {
+   "id": "skills",
+   "de": "Kenntnisse in Windows, Active Directory, Linux und Python.",
+   "en": "Skills in Windows, Active Directory, Linux and Python."
+  },
+  {
+   "id": "project",
+   "de": "Eigenes Projekt Notizen (Python, SQLite): Webanwendung, mit automatischen Tests gesichert.",
+   "en": "Own project Notes (Python, SQLite): web application secured by automated tests."
+  }
+ ],
+ "tracks": {
+  "support": {
+   "facts": [
+    "admin",
+    "skills"
+   ]
+  },
+  "programming": {
+   "facts": [
+    "project",
+    "skills"
+   ]
+  }
+ },
+ "never": [
+  "führerschein"
+ ],
+ "cv": {
+  "photo": "",
+  "signature": "",
+  "projects": {
+   "notes": {
+    "name": "Notizen",
+    "title": "Webanwendung",
+    "stack": "Python, SQLite",
+    "url": "https://github.com/example/notes",
+    "points": [
+     "Notizen anlegen und suchen"
+    ]
+   }
+  },
+  "common": {
+   "languages": "Deutsch B2 · Englisch B1",
+   "other": "",
+   "education": [
+    {
+     "when": "2018 – 2021",
+     "title": "Bachelor Informatik,",
+     "place": "Musterstadt"
+    }
+   ]
+  },
+  "tracks": {
+   "support": {
+    "headline": "IT-Support",
+    "profile": "Kurzes Profil.",
+    "experience": [
+     {
+      "when": "2021 – 2023",
+      "title": "Systemadministrator,",
+      "place": "Beispiel GmbH",
+      "points": [
+       "Störungen behoben"
+      ]
+     }
+    ],
+    "projects": [
+     "notes"
+    ],
+    "skills": [
+     [
+      "Systeme",
+      "Windows, Linux"
+     ]
+    ]
+   },
+   "programming": {
+    "headline": "Softwareentwicklung",
+    "profile": "Kurzes Profil.",
+    "order": [
+     "projects",
+     "skills",
+     "experience",
+     "education",
+     "languages",
+     "other"
+    ],
+    "experience": [],
+    "projects": [
+     "notes"
+    ],
+    "skills": [
+     [
+      "Sprachen",
+      "Python"
+     ]
+    ]
+   }
+  }
+ }
+}

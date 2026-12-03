@@ -1,0 +1,134 @@
+{
+  "pages": 2,
+  "max_age_days": 30,
+  "stepstone_apply_only": true,
+  "pause_seconds": 5,
+  "max_queries": 80,
+  "title_exclude": [
+    "\\bsenior\\b|\\bsr\\b",
+    "lead\\b|\\bprincipal\\b|\\bstaff\\b",
+    "leiter|leitung|\\bhead of\\b",
+    "architekt|architect",
+    "\\bmanager|managing",
+    "student|praktik|\\bintern\\b|internship|\\bausbildung|\\bazubi|auszubildende|\\bdual",
+    "freelanc|freiberuf",
+    "dozent|trainer|vertrieb|\\bsales\\b|marketing"
+  ],
+  "areas": [
+    {
+      "id": "augsburg",
+      "kind": "local",
+      "location": "Augsburg",
+      "radius_km": 25,
+      "latitude": 48.3705,
+      "longitude": 10.8978
+    },
+    {
+      "id": "munich",
+      "kind": "local",
+      "location": "München",
+      "radius_km": 25,
+      "latitude": 48.1372,
+      "longitude": 11.5755
+    },
+    {
+      "id": "remote",
+      "kind": "remote",
+      "location": "Deutschland"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "support",
+      "name": "IT support and administration",
+      "keywords": [
+        "IT Support",
+        "Helpdesk",
+        "IT Service Desk",
+        "1st Level Support",
+        "2nd Level Support",
+        "Systemadministrator",
+        "IT Administrator",
+        "IT Techniker",
+        "Fachinformatiker Systemintegration",
+        "Microsoft 365 Administrator",
+        "IT Servicetechniker"
+      ],
+      "title_include": [
+        "\\bit\\b.*(?:support|service|techniker|administrator|admin|mitarbeiter|operations|specialist|spezialist)",
+        "(?:support|service|user) ?help ?desk|help ?desk|service ?desk",
+        "(?:1st|2nd|first|second) ?level",
+        "system ?administrator|netzwerk ?administrator|windows ?administrator|linux ?administrator|applikations ?administrator|microsoft 365 admin|\\bm365\\b|systemintegration|fachinformatiker|system ?engineer|anwendungs ?betreu|applikations ?betreu",
+        "(?:technischer?|technical|application|client|desktop|onsite|field|datev|erp|sap|software|produkt|product|customer) support",
+        "support (?:engineer|specialist|techniker|mitarbeiter)|supporter|service ?techniker.*\\bit\\b|\\bsysadmin",
+        "\\badministrator|system ?betreu|system ?techniker|systems? engineer|it koordinator|system ?kauf|field service engineer",
+        "(?:onsite|on site|rollout|pc|edv|netzwerk|hardware|computer|client) ?(?:service)? ?techniker|service ?techniker.*(?:\\bit\\b|edv|pc|drucker|netzwerk)"
+      ],
+      "title_exclude": [
+        "elektro|mechatron|aufzug|heizung|kälte|anwendungsentwick|entwickler|developer"
+      ],
+      "skills": [
+        "windows",
+        "linux",
+        "active directory",
+        "office ?365|microsoft ?365|\\bm365\\b",
+        "netzwerk|dns|dhcp",
+        "ticket|jira|servicenow",
+        "powershell",
+        "virtual|vmware|hyper v",
+        "remote (?:support|desktop)|fernwartung",
+        "hardware|clients?\\b"
+      ],
+      "preferred": [
+        "1st level|first level|help ?desk|service ?desk"
+      ],
+      "areas": [
+        "augsburg",
+        "munich",
+        "remote"
+      ]
+    },
+    {
+      "id": "programming",
+      "name": "Junior programming",
+      "keywords": [
+        "Softwareentwickler",
+        "Python",
+        "Junior Entwickler",
+        "Webentwickler",
+        "Anwendungsentwickler",
+        "Junior Developer",
+        "Backend Entwickler",
+        "Full Stack Developer",
+        "Programmierer",
+        "KI Entwickler"
+      ],
+      "title_include": [
+        "entwickler|developer|programmier|anwendungsentwick|software ?engineer|backend|frontend|full ?stack|web ?develop|softwareentwick|python|devops|data engineer|\\bki\\b|\\bai\\b|machine learning|automatisierung",
+        "wirtschaftsinformatik|vibe coding"
+      ],
+      "title_exclude": [
+        "elektro|mechatron|konstrukt|\\bsps\\b|hardware ?entwick|produktentwick|geschäftsfeld|personalentwick|business develop"
+      ],
+      "skills": [
+        "python",
+        "linux",
+        "\\bgit\\b",
+        "\\bsql\\b|datenbank",
+        "\\bapis?\\b|rest",
+        "javascript|typescript|html",
+        "docker|nginx",
+        "automatisier|skript",
+        "\\bki\\b|\\bai\\b|\\bllm"
+      ],
+      "preferred": [
+        "python"
+      ],
+      "areas": [
+        "augsburg",
+        "munich",
+        "remote"
+      ]
+    }
+  ]
+}

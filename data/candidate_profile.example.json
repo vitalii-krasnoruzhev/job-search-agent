@@ -1,0 +1,43 @@
+{
+  "excluded_keywords": [
+    "Senior",
+    "Lead"
+  ],
+  "salutation": "",
+  "first_name": "Max",
+  "last_name": "Mustermann",
+  "email": "max.mustermann@example.com",
+  "phone": "+49 000 0000000",
+  "city": "Musterstadt",
+  "address": "Musterstrasse 1",
+  "postal_code": "00000",
+  "salary_expectation": "",
+  "earliest_start_date": "",
+  "unrestricted_work_permit": false,
+  "cv_file_path": "",
+  "test_mode": true,
+  "test_debug_output": true,
+  "reset_test_history_on_start": true,
+  "apply_discovery_in_test": false,
+  "apply_follow_external_links": false,
+  "apply_use_authenticated_session": false,
+  "stepstone_storage_state_path": "data/stepstone_storage_state.json",
+  "apply_use_chrome_profile": false,
+  "browser_engine": "auto",
+  "chrome_user_data_dir": "",
+  "chrome_profile_directory": "Default",
+  "chrome_executable_path": "",
+  "auto_bootstrap_if_profile_invalid": false,
+  "pause_before_cleanup_on_safe_presubmit": false,
+  "continue_scanning_after_safe_presubmit": false,
+  "supported_apply_flows": [
+    "stepstone_single_apply"
+  ],
+  "apply_discovery_scan_limit": 10,
+  "apply_discovery_target_matches": 1,
+  "test_query_limit": 6,
+  "test_detail_limit": 10,
+  "test_letter_limit": 3,
+  "detail_limit": 60,
+  "letter_limit": 10
+}
