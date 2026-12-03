@@ -22,6 +22,7 @@ candidate_facts.json
 search_profiles.json
 vacancy_labels.json*
 vacancy_sample.json*
+queue_edits.jsonl*
 *.sqlite
 *.sqlite3
 *.db

@@ -43,6 +43,7 @@ Working prototype: see [ROADMAP.md](ROADMAP.md) for what is planned and what is 
 | `apply/` | the application form: guard, checks, steps, fields, uploads, browser |
 | `scripts/history.py` | history status, backup, restore, answers for unclear attempts |
 | `scripts/collect_sample.py`, `scripts/label.py` | collect vacancies, label them by hand, measure the rules |
+| `scripts/review_queue.py` | local review page: vacancy, judgement and letter; approve, edit or skip. It sends nothing |
 | `tests/` | no network and no real data |
 
 ## Setup
@@ -76,6 +77,8 @@ python scripts/history.py status
 python scripts/collect_sample.py 90
 python scripts/label.py
 python scripts/label.py report
+python scripts/review_queue.py          # review page for ready letters
+python scripts/review_queue.py stats    # how many letters needed a change
 python -m unittest discover -s tests -p 'test_*.py'
 ```
 

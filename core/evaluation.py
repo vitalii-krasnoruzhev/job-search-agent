@@ -39,6 +39,15 @@ class Judgement:
     questions: list
 
 
+def evaluation_summary(judgement):
+    """What the review queue shows about a judgement: plain data, short lists."""
+    return {
+        "verdict": judgement.verdict, "score": judgement.score, "track": judgement.track, "area": judgement.area,
+        "reasons": [str(r) for r in judgement.reasons][:8], "blockers": [str(b) for b in judgement.blockers][:8],
+        "questions": [str(q) for q in judgement.questions][:8],
+    }
+
+
 def load_facts(path):
     try:
         data = json.loads(path.read_text(encoding="utf-8"))

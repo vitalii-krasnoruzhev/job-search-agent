@@ -76,6 +76,7 @@ from apply.wizard import (
     _is_step1_ready,
     _wait_for_step1_ready_fast,
 )
+from core.config import cv_for_track
 from core.storage import save_json
 from core.text import safe_text
 
@@ -1858,6 +1859,9 @@ def run_apply_discovery(ranked_items, settings, diagnostics_path, ledger):
                         else:
                             entry["autofill_attempted"] = True
                             raw_cover_letter_path = vacancy.get("cover_letter_path", "")
+                            # The CV of this vacancy's track (support or programming), else the general one.
+                            vacancy_cv_path = _resolve_file_path(cv_for_track(settings, vacancy.get("track")))
+                            entry["resolved_cv_path"] = vacancy_cv_path or ""
                             cover_letter_path = _resolve_file_path(raw_cover_letter_path)
                             entry["resolved_cover_letter_path"] = (
                                 cover_letter_path or raw_cover_letter_path or ""
@@ -1897,7 +1901,7 @@ def run_apply_discovery(ranked_items, settings, diagnostics_path, ledger):
                                     fields,
                                     page_text,
                                     autofill_values,
-                                    cv_file_path,
+                                    vacancy_cv_path,
                                     cover_letter_path,
                                     debug_output,
                                 )

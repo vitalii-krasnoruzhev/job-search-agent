@@ -5,6 +5,8 @@
 A project link is printed only when the page opens without login.
 """
 import sys
+import time
+import urllib.error
 import urllib.request
 from datetime import date
 from pathlib import Path
@@ -18,14 +20,21 @@ from core.pdf import PdfPrinter, cv_html  # noqa: E402
 OUTPUT_DIR = ROOT / "output" / "cv"
 
 
-def is_public(url):
+def is_public(url, tries=3):
+    """A short network hiccup must not drop a real link; a private page never opens."""
     if not url.startswith("https://github.com/"):
         return False
-    try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "link-check"}), timeout=15) as answer:
-            return answer.status == 200
-    except OSError:
-        return False
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "link-check"}), timeout=15) as answer:
+                return answer.status == 200
+        except urllib.error.HTTPError as error:
+            if error.code == 404:
+                return False
+        except OSError:
+            pass
+        time.sleep(2 * (attempt + 1))
+    return False
 
 
 def main():

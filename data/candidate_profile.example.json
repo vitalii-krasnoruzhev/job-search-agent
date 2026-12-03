@@ -39,5 +39,10 @@
   "test_detail_limit": 10,
   "test_letter_limit": 3,
   "detail_limit": 60,
-  "letter_limit": 10
+  "letter_limit": 10,
+  "cv_files": {
+    "support": "output/cv/Lebenslauf_Max_Mustermann_support.pdf",
+    "programming": "output/cv/Lebenslauf_Max_Mustermann_programming.pdf"
+  },
+  "letter_github": false
 }

@@ -16,6 +16,7 @@ _WORDS = {
         "Frau": "Sehr geehrte Frau {name},", "Herr": "Sehr geehrter Herr {name},",
         "salary": "Meine Gehaltsvorstellung liegt bei {salary} brutto im Jahr.", "start": "Ich kann {start} beginnen.",
         "permit": "Ich habe eine uneingeschränkte Arbeitserlaubnis für Deutschland.",
+        "github": "Den Quellcode meiner Projekte finden Sie unter {url}.",
         "end": "Über ein persönliches Gespräch freue ich mich.", "closing": "Mit freundlichen Grüßen",
     },
     "en": {
@@ -23,6 +24,7 @@ _WORDS = {
         "Frau": "Dear Ms {name},", "Herr": "Dear Mr {name},",
         "salary": "My salary expectation is {salary} gross per year.", "start": "I can start {start}.",
         "permit": "I hold an unrestricted work permit for Germany.",
+        "github": "The source code of my projects is at {url}.",
         "end": "I look forward to meeting you in person.", "closing": "Kind regards",
     },
 }
@@ -45,6 +47,9 @@ def closing_paragraph(description, language, values):
     words, text, parts = _WORDS[language], (description or "").lower(), []
     if values.get("unrestricted_work_permit") is True:
         parts.append(words["permit"])
+    github = str(values.get("github_url") or "")
+    if github.startswith("https://github.com/"):
+        parts.append(words["github"].format(url=github.removeprefix("https://")))
     salary = re.sub(r"\D", "", str(values.get("salary_expectation") or ""))
     if salary and re.search(_WANTS_SALARY, text):
         number = f"{int(salary):,}"
@@ -107,3 +112,59 @@ def save_letter(printer, vacancy, letter, candidate, values, output_dir, signatu
     temporary.write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
     os.replace(temporary, target)
     return str(path)
+
+
+def _write_record(target, record):
+    temporary = target.with_name(target.name + ".tmp")
+    temporary.write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
+    os.replace(temporary, target)
+
+
+def shown_body(record):
+    """The letter's middle paragraphs exactly as the PDF shows them (no greeting, no closing)."""
+    paragraphs = [p for p in record["body"].split("\n\n") if p.strip()]
+    if record.get("edited_by_person") or not paragraphs:
+        return "\n\n".join(paragraphs)
+    language = record.get("language", "de")
+    paragraphs[0] = after_greeting(paragraphs[0], language)
+    learn = learn_sentence(record.get("learn") or [], language)
+    if learn:
+        paragraphs[-1] = f"{paragraphs[-1]} {learn}"
+    return "\n\n".join(paragraphs)
+
+
+MAX_PERSON_BODY = 6000
+
+
+def rewrite_letter(printer, path, body, person, signature="", today=None):
+    """The person's own text replaces the body; the PDF and its record change together.
+
+    Greeting, closing paragraph and the vacancy the letter belongs to stay as they were,
+    so the check before an application still recognises the letter as this vacancy's.
+    """
+    path = Path(path)
+    target = letter_record_path(path)
+    record = json.loads(target.read_text(encoding="utf-8"))
+    text = str(body or "").replace("\r\n", "\n")
+    if len(text) > MAX_PERSON_BODY:
+        raise ValueError("the letter is too long")
+    paragraphs = [" ".join(p.split()) for p in text.split("\n\n") if p.strip()]
+    if not paragraphs:
+        raise ValueError("the letter is empty")
+    language = record.get("language", "de")
+    words = _WORDS[language]
+    parts = {
+        "company": " ".join(record["company"].split()),
+        "subject": words["subject"].format(title=clean_title(record["title"])),
+        "date_text": (today or date.today()).strftime("%d.%m.%Y"),
+        "greeting": record["greeting"],
+        "paragraphs": [*paragraphs, record["closing"]],
+        "closing": words["closing"],
+        "language": language,
+    }
+    temporary = path.with_name(path.stem + ".new.pdf")
+    printer.save(letter_html(person, signature=signature, **parts), temporary)
+    os.replace(temporary, path)
+    record.update(body="\n\n".join(paragraphs), learn=[], sha256=file_hash(path), edited_by_person=True)
+    _write_record(target, record)
+    return record

@@ -21,6 +21,7 @@ def normalize_status(status):
         "rejected",
         "ignored",
         "possibly_sent",
+        "approved",
     }
     status_value = (status or "").lower()
     return status_value if status_value in allowed else "applied"
@@ -99,13 +100,16 @@ def upsert_draft_application(applications, vacancy, cover_letter_path):
         "source": vacancy.get("source", ""),
         "source_url": vacancy.get("source_url", ""),
         "work_mode": vacancy.get("work_mode", ""),
+        "track": vacancy.get("track", ""),
+        "evaluation": vacancy.get("evaluation", {}),
     }
 
     index = find_application_index(applications, vacancy)
     if index is not None:
         existing = applications[index]
         existing_status = normalize_status(existing.get("status"))
-        if existing_status in {"applied", "interview", "rejected", "ignored", "possibly_sent"}:
+        # A letter the person approved in the queue is never replaced by a new run.
+        if existing_status in {"applied", "interview", "rejected", "ignored", "possibly_sent", "approved"}:
             return False, "skipped"
         if not existing.get("draft_created_at"):
             existing["draft_created_at"] = today
@@ -126,7 +130,7 @@ def prepare_final_review(applications):
         status = normalize_status(app.get("status"))
         cover_path = app.get("cover_letter_path")
 
-        if status in {"applied", "interview", "rejected", "ignored", "possibly_sent"}:
+        if status in {"applied", "interview", "rejected", "ignored", "possibly_sent", "approved"}:
             continue
 
         if status == "draft" and cover_path:

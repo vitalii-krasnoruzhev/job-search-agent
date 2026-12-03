@@ -8,7 +8,7 @@ from apply.apply_discovery import run_apply_discovery
 from core.apply_pool import build_apply_pool
 from core.candidate import load_candidate
 from core.config import load_settings
-from core.evaluation import APPLY, APPLY_FROM, REJECT, best_judgement, load_facts, pairs, title_matches
+from core.evaluation import APPLY, APPLY_FROM, REJECT, best_judgement, evaluation_summary, load_facts, pairs, title_matches
 from core.letter_writer import write_letter
 from core.letters import save_letter
 from core.local_model import LocalModel, ModelUnavailable
@@ -92,7 +92,8 @@ def write_letters(selected, candidate, settings, applications):
         print(f"- no letters: {exc}")
         return 0
     signature = candidate.data.get("cv", {}).get("signature")
-    letter_values = {**settings["autofill_values"], "unrestricted_work_permit": settings.get("unrestricted_work_permit") is True}
+    letter_values = {**settings["autofill_values"], "unrestricted_work_permit": settings.get("unrestricted_work_permit") is True,
+                     "github_url": candidate.person.get("github", "") if settings.get("letter_github") else ""}
     with PdfPrinter() as printer:
         for item in selected:
             vacancy, track = item["vacancy"], item["judgement"].track
@@ -108,6 +109,8 @@ def write_letters(selected, candidate, settings, applications):
                                BASE_DIR / signature if signature else "", model.name)
             if path:
                 vacancy["cover_letter_path"] = path
+                vacancy["track"] = track
+                vacancy["evaluation"] = evaluation_summary(item["judgement"])
                 made += 1
                 upsert_draft_application(applications, vacancy, path)
             else:

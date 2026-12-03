@@ -10,6 +10,18 @@ def get_list(value, default):
     return value if isinstance(value, list) else default
 
 
+def cv_files(value):
+    """Track id -> CV file; anything malformed counts as not configured."""
+    if not isinstance(value, dict):
+        return {}
+    return {str(k): v for k, v in value.items() if isinstance(v, str) and v.strip()}
+
+
+def cv_for_track(settings, track):
+    """The CV of the vacancy's track, else the one general CV, else empty."""
+    return settings.get("cv_files", {}).get(track or "", "") or settings.get("cv_file_path", "")
+
+
 def load_settings(profile_file):
     profile = load_json(profile_file)
     browser_engine = str(profile.get("browser_engine", "auto") or "auto").strip().lower()
@@ -56,6 +68,8 @@ def load_settings(profile_file):
         "letter_model_url": profile.get("letter_model_url", "http://127.0.0.1:1234/v1"),
         "letter_model": profile.get("letter_model", "google/gemma-4-26b-a4b-qat"),
         "cv_file_path": profile.get("cv_file_path", ""),
+        "cv_files": cv_files(profile.get("cv_files")),
+        "letter_github": profile.get("letter_github") is True,
         "pause_before_cleanup_on_safe_presubmit": bool(
             profile.get("pause_before_cleanup_on_safe_presubmit", False)
         ),
